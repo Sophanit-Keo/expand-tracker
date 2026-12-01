@@ -161,8 +161,7 @@ Suggested texts (edit freely):
 ```
 Know where your money goes, and what's left.
 
-Expense Tracker is a simple, private budget app. Add an expense in seconds, or import your bank
-statement and let the app do the rest.
+Expense Tracker is a simple, private budget app. Add an expense in seconds, or import your bank statement and let the app do the rest.
 
 SMART CASH FLOW
 • Money in, money out, and what's left over each month
@@ -194,8 +193,8 @@ Also: English and Khmer, expenses in several currencies with exchange rates upda
 ### Khmer listing (ភាសាខ្មែរ)
 
 The app is fully translated into Khmer, so add a Khmer store listing too: **Main store listing → Manage
-translations → Add your own translation text → Khmer – km-KH**. Use the Khmer screenshots
-(`docs/screenshots/*_km.png`) for that language. Suggested texts:
+translations → Add your own translation text → Khmer – km-KH**. Only the texts are needed: without Khmer
+screenshots, Play shows the English ones (`docs/screenshots/*_km.png` are 2.2:1, taller than Play's 2:1 limit). Suggested texts:
 
 **App name** (max 30): `តាមដានចំណាយ – លំហូរសាច់ប្រាក់`
 
@@ -207,8 +206,7 @@ translations → Add your own translation text → Khmer – km-KH**. Use the Kh
 ```
 ដឹងថាលុយរបស់អ្នកចាយទៅណា និងនៅសល់ប៉ុន្មាន។
 
-តាមដានចំណាយ គឺជាកម្មវិធីគ្រប់គ្រងថវិកាដ៏សាមញ្ញ និងឯកជន។ បន្ថែមការចំណាយបានក្នុងពីរបីវិនាទី
-ឬនាំចូលរបាយការណ៍ធនាគាររបស់អ្នក ហើយទុកឲ្យកម្មវិធីធ្វើការងារដែលនៅសល់។
+តាមដានចំណាយ គឺជាកម្មវិធីគ្រប់គ្រងថវិកាដ៏សាមញ្ញ និងឯកជន។ បន្ថែមការចំណាយបានក្នុងពីរបីវិនាទី ឬនាំចូលរបាយការណ៍ធនាគាររបស់អ្នក ហើយទុកឲ្យកម្មវិធីធ្វើការងារដែលនៅសល់។
 
 លំហូរសាច់ប្រាក់ឆ្លាតវៃ
 • ប្រាក់ចូល ប្រាក់ចេញ និងចំនួនដែលនៅសល់ប្រចាំខែ
@@ -228,9 +226,9 @@ translations → Add your own translation text → Khmer – km-KH**. Use the Kh
 
 ឯកជនទាំងស្រុង
 • គ្មានគណនី គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានការតាមដាន
-• ទិន្នន័យរបស់អ្នកនៅតែលើទូរសព្ទរបស់អ្នក
+• ទិន្នន័យរបស់អ្នកនៅតែលើទូរសព្ទរបស់អ្នក (អ៊ីនធឺណិតប្រើតែសម្រាប់អត្រាប្ដូរប្រាក់ប៉ុណ្ណោះ)
 
-មានភាសាខ្មែរ និងអង់គ្លេស កត់ត្រាចំណាយជារូបិយប័ណ្ណច្រើន (រៀល ដុល្លារ បាត…) តាមអត្រាប្ដូរប្រាក់របស់អ្នក និងរចនាប័ទ្មងងឹត។
+មានភាសាខ្មែរ និងអង់គ្លេស កត់ត្រាចំណាយជារូបិយប័ណ្ណច្រើន (រៀល ដុល្លារ បាត…) ជាមួយអត្រាប្ដូរប្រាក់ស្វ័យប្រវត្តិ និងរចនាប័ទ្មងងឹត។
 ```
 
 ---
