@@ -9,11 +9,40 @@ were correct when written; Play Console always shows the current requirements.
 
 ---
 
+## Ready for the first upload (version 1.7.1)
+
+Everything the app itself needs is done. What's left happens in Play Console with your Google account.
+
+| | |
+|---|---|
+| App bundle | `app-release.aab`, version 1.7.1 (code 10), signed with the upload key (SHA-256 `49:6D:E2:…:29:19`) |
+| Package name | `io.github.sophanitkeo.expensetracker` |
+| Target SDK | 36 (Android 16); native libraries are 16 KB page aligned |
+| Privacy policy | <https://sophanit-keo.github.io/expand-tracker/privacy-policy.html> |
+| Contact email | sophanitkeo1803@gmail.com |
+| Graphics | `docs/play-store/icon-512.png`, `feature-graphic.png`, `phone/*.png` (8 screenshots); Khmer screenshots in `docs/screenshots/*_km.png` |
+| Texts | Sections 6 (English) and the Khmer listing below |
+
+**Release notes for the first release** (Play asks for them per language):
+
+```
+<en-US>
+First release: track spending and income, import bank statements (CSV, Excel, PDF), see your cash flow, and record money in dollars, riel and other currencies with automatic exchange rates. English and Khmer.
+</en-US>
+<km-KH>
+កំណែដំបូង៖ កត់ត្រាការចំណាយ និងចំណូល នាំចូលរបាយការណ៍ធនាគារ (CSV, Excel, PDF) មើលលំហូរសាច់ប្រាក់ និងកត់ត្រាប្រាក់ជាដុល្លារ រៀល និងរូបិយប័ណ្ណផ្សេងទៀត ជាមួយអត្រាប្ដូរប្រាក់ស្វ័យប្រវត្តិ។ ភាសាអង់គ្លេស និងខ្មែរ។
+</km-KH>
+```
+
+Then follow steps 1 and 4–7 below (steps 2 and 3 are done: the upload key exists and the bundle is built).
+
+---
+
 ## 0. Decide two things first (they can't be changed later)
 
 | | Current value | Where to change it |
 |---|---|---|
-| **Package name** (unique ID on Play) | `com.expensetracker`. Not on Play when checked, but Play Console only confirms it on first upload | `applicationId` in `app/build.gradle.kts` |
+| **Package name** (unique ID on Play) | `io.github.sophanitkeo.expensetracker` (permanent once uploaded; based on the GitHub name so it can't clash) | `applicationId` in `app/build.gradle.kts` |
 | **Free or paid** | Free | Play Console, when creating the app. A free app can never become paid. |
 
 The app name shown on the store ("Expense Tracker") **can** be changed any time. A more distinctive name
@@ -95,7 +124,7 @@ Play rejects debug-signed bundles.
 
 | Section | What to answer for this app |
 |---|---|
-| **Privacy policy** | A public URL to `docs/privacy-policy.html`. First replace **[your contact email]** in `docs/privacy-policy.md` / `.html`. Host it with GitHub Pages (Settings → Pages, needs a public repo or a paid plan) or paste the text into a free Google Sites page. |
+| **Privacy policy** | `https://sophanit-keo.github.io/expand-tracker/privacy-policy.html` (GitHub Pages, served from `docs/`). |
 | **Ads** | No, the app contains no ads. |
 | **App access** | All functionality is available without special access (no login). |
 | **Content rating** | Fill in the questionnaire. Category: *Utility, Productivity, Communication or Other*. Answer "No" to violence, gambling etc. Expect *Everyone / PEGI 3*. |

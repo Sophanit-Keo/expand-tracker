@@ -118,7 +118,8 @@ abstract class AppScreenshotTest(
         shoot("9_cash_flow")
         scrollTo(R.string.cash_in_vs_out)
         shoot("9b_cash_flow_charts")
-        scrollTo(R.string.money_comes_from)
+        // Recurring items come from the last four months, so this card is there on any day of the month.
+        scrollTo(R.string.regular_title)
         shoot("9c_cash_flow_recurring")
         scrollTo(R.string.last_6_months)
         shoot("9d_cash_flow_months")
