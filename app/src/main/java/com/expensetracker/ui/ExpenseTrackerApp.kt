@@ -58,6 +58,7 @@ import com.expensetracker.R
 import com.expensetracker.data.AppCurrency
 import com.expensetracker.data.Category
 import com.expensetracker.data.EntryType
+import com.expensetracker.domain.PeriodType
 import com.expensetracker.ui.analytics.AnalyticsScreen
 import com.expensetracker.ui.analytics.AnalyticsTabs
 import com.expensetracker.ui.edit.EditExpenseScreen
@@ -66,6 +67,7 @@ import com.expensetracker.ui.home.HomeScreen
 import com.expensetracker.ui.importer.ImportScreen
 import com.expensetracker.ui.settings.ExchangeRatesScreen
 import com.expensetracker.ui.settings.SettingsScreen
+import com.expensetracker.ui.share.ShareScreen
 import com.expensetracker.ui.theme.card
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -78,8 +80,12 @@ object Routes {
     const val EDIT = "edit?id={id}&type={type}&amount={amount}&category={category}&note={note}&currency={currency}&rate={rate}"
     const val IMPORT = "import"
     const val RATES = "rates"
+    const val SHARE = "share?type={type}&offset={offset}"
     fun edit(id: Long? = null) = if (id == null) "edit" else "edit?id=$id"
     fun addIncome() = "edit?type=${EntryType.INCOME.name}"
+
+    /** Share cards for the spending of a period: [offset] periods of [type] back from today. */
+    fun share(type: PeriodType, offset: Int) = "share?type=${type.name}&offset=$offset"
 
     /** A new entry pre-filled with these values (duplicating an entry, logging a recurring bill). */
     fun prefilled(p: Prefill) = "edit?type=${p.category.type.name}&amount=${p.amount}&category=${p.category.name}&note=${Uri.encode(p.note)}" +
@@ -209,6 +215,7 @@ fun ExpenseTrackerApp(navController: NavHostController = rememberNavController()
                     onLogRecurring = { navController.navigate(Routes.prefilled(it)) },
                     onAddIncome = { navController.navigate(Routes.addIncome()) },
                     onImport = { navController.navigate(Routes.IMPORT) },
+                    onShare = { type, offset -> navController.navigate(Routes.share(type, offset)) },
                 )
             }
             composable(Routes.SETTINGS) {
@@ -243,6 +250,18 @@ fun ExpenseTrackerApp(navController: NavHostController = rememberNavController()
             }
             composable(Routes.RATES) {
                 ExchangeRatesScreen(onBack = { navController.popBackStack() })
+            }
+            composable(
+                route = Routes.SHARE,
+                arguments = listOf(
+                    navArgument("type") { type = NavType.StringType; defaultValue = PeriodType.MONTH.name },
+                    navArgument("offset") { type = NavType.IntType; defaultValue = 0 },
+                ),
+                enterTransition = { slideInVertically { it / 3 } + fadeIn() },
+                exitTransition = { fadeOut() },
+                popExitTransition = { slideOutVertically { it / 3 } + fadeOut() },
+            ) {
+                ShareScreen(onBack = { navController.popBackStack() })
             }
             composable(
                 route = Routes.IMPORT,

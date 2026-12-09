@@ -20,7 +20,7 @@ Everything the app itself needs is done. What's left happens in Play Console wit
 | Target SDK | 36 (Android 16); native libraries are 16 KB page aligned |
 | Privacy policy | <https://sophanit-keo.github.io/expand-tracker/privacy-policy.html> |
 | Contact email | sophanitkeo1803@gmail.com |
-| Graphics | `docs/play-store/icon-512.png`, `feature-graphic.png`, `phone/*.png` (8 screenshots); Khmer screenshots in `docs/screenshots/*_km.png` |
+| Graphics | `docs/play-store/icon-512.png`, `feature-graphic.png`, `phone/*.png` (8 screenshots); Khmer screenshots in `docs/screenshots/*_km.png`; share card samples in `docs/share/` |
 | Texts | Sections 6 (English) and the Khmer listing below |
 
 **Release notes for the first release** (Play asks for them per language):
@@ -35,6 +35,26 @@ First release: track spending and income, import bank statements (CSV, Excel, PD
 ```
 
 Then follow steps 1 and 4–7 below (steps 2 and 3 are done: the upload key exists and the bundle is built).
+
+## Next update: version 1.8.0 (code 11), share cards
+
+1. Build `app-release.aab` (step 3) or take the one attached to the release; its version code is 11, above the 10 already uploaded.
+2. **Testing → Closed testing → Alpha → Create new release.** Upload the bundle, paste the release notes below,
+   then **Next → Save → Publishing overview → Send changes for review**.
+3. After review, testers get the update from the Play Store like any app update.
+4. Optional: the phone screenshots in `docs/play-store/phone/` now include `2d_share.png` (the share screen) in place of
+   `9b_cash_flow_charts.png`; swap it in **Main store listing → Phone screenshots** (Play allows 8).
+
+Release notes (keep `<en-GB>`, the listing's default language; add the Khmer block only if your listing has Khmer):
+
+```
+<en-GB>
+New: share your spending as a card. Swipe between five styles (Classic, Ocean, Night, Receipt and a see-through Sticker for photos and stories), then share it as an image or an animated GIF, or save it to your gallery. You can hide the amounts.
+</en-GB>
+<km-KH>
+ថ្មី៖ ចែករំលែកការចំណាយរបស់អ្នកជាកាត។ អូសដើម្បីជ្រើសរើសរចនាប័ទ្មមួយក្នុងចំណោមប្រាំ (បុរាណ មហាសមុទ្រ ពេលយប់ បង្កាន់ដៃ និងស្ទីកឃ័រគ្មានផ្ទៃខាងក្រោយ សម្រាប់រូបថត និង story) រួចចែករំលែកជារូបភាព ឬ GIF មានចលនា ឬរក្សាទុកក្នុងឃ្លាំងរូបភាព។ អ្នកអាចលាក់ចំនួនទឹកប្រាក់បាន។
+</km-KH>
+```
 
 ---
 
@@ -182,6 +202,11 @@ CLEAR ANALYTICS
 • Monthly budget with progress on the home screen
 • Week, month and year views with insights
 
+SHARE YOUR MONTH
+• Turn a week, month or year into a card: Classic, Ocean, Night, Receipt or a see-through Sticker
+• Share it as an image or an animated GIF, or save it to your gallery
+• Hide the amounts and share just the percentages
+
 PRIVATE BY DESIGN
 • No account, no ads, no tracking
 • Your entries never leave your phone (the internet is only used for exchange rates)
@@ -223,6 +248,11 @@ screenshots, Play shows the English ones (`docs/screenshots/*_km.png` are 2.2:1,
 ការវិភាគច្បាស់លាស់
 • ការចំណាយតាមប្រភេទ តាមថ្ងៃ និងតាមខែ
 • ថវិកាប្រចាំខែ ជាមួយរបារវឌ្ឍនភាពនៅទំព័រដើម
+
+ចែករំលែកខែរបស់អ្នក
+• បំប្លែងសប្ដាហ៍ ខែ ឬឆ្នាំ ទៅជាកាត៖ បុរាណ មហាសមុទ្រ ពេលយប់ បង្កាន់ដៃ ឬស្ទីកឃ័រគ្មានផ្ទៃខាងក្រោយ
+• ចែករំលែកជារូបភាព ឬ GIF មានចលនា ឬរក្សាទុកក្នុងឃ្លាំងរូបភាព
+• លាក់ចំនួនទឹកប្រាក់ ហើយចែករំលែកតែភាគរយ
 
 ឯកជនទាំងស្រុង
 • គ្មានគណនី គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានការតាមដាន

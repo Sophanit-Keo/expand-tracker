@@ -1,6 +1,7 @@
 package com.expensetracker.screenshots
 
 import androidx.annotation.StringRes
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -113,6 +115,16 @@ abstract class AppScreenshotTest(
         scrollTo(R.string.insights)
         shoot("2c_analytics_insights")
 
+        // Share cards of the month: the first style, then the see-through sticker.
+        compose.onNode(hasTestTag("share_period")).performClick()
+        compose.waitUntilAtLeastOneExists(hasTestTag("share_pager"), timeoutMillis = 10_000)
+        shoot("2d_share")
+        compose.onNode(hasTestTag("style_sticker")).performClick()
+        compose.waitUntilAtLeastOneExists(hasTestTag("share_style_name") and hasText(t(R.string.style_sticker)), timeoutMillis = 10_000)
+        shoot("2e_share_sticker")
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.waitUntilAtLeastOneExists(hasTestTag("tab_cash_flow"), timeoutMillis = 10_000)
+
         compose.onNode(hasTestTag("tab_cash_flow")).performClick()
         compose.waitUntilAtLeastOneExists(hasText(t(R.string.smart_insights)), timeoutMillis = 10_000)
         shoot("9_cash_flow")
@@ -120,6 +132,9 @@ abstract class AppScreenshotTest(
         shoot("9b_cash_flow_charts")
         // Recurring items come from the last four months, so this card is there on any day of the month.
         scrollTo(R.string.regular_title)
+        // The scroll stops as soon as the title shows; go on so the items under it show too.
+        val screen = compose.onRoot().fetchSemanticsNode().size.height
+        compose.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, screen * 0.4f) }
         shoot("9c_cash_flow_recurring")
         scrollTo(R.string.last_6_months)
         shoot("9d_cash_flow_months")
@@ -163,7 +178,7 @@ class LightScreenshotTest : AppScreenshotTest("")
 class PlayStoreScreenshotTest : AppScreenshotTest(
     suffix = "",
     directory = "../docs/play-store/phone",
-    only = setOf("1_home", "9_cash_flow", "9b_cash_flow_charts", "2_analytics", "2b_analytics_charts", "3_history", "4_add_expense", "4c_add_expense_currency"),
+    only = setOf("1_home", "9_cash_flow", "2_analytics", "2b_analytics_charts", "2d_share", "3_history", "4_add_expense", "4c_add_expense_currency"),
 )
 
 @Config(qualifiers = "+night")

@@ -20,6 +20,11 @@ Available in **English** and **ខ្មែរ (Khmer)**.
   <img src="docs/screenshots/9c_cash_flow_recurring_dark.png" width="230" alt="Regular income and bills, dark theme">
 </p>
 <p>
+  <img src="docs/screenshots/2d_share.png" width="230" alt="Share cards: swipe between styles">
+  <img src="docs/share/night.png" width="230" alt="Share card, Night style">
+  <img src="docs/share/sticker-on-photo.png" width="230" alt="See-through sticker on a photo">
+</p>
+<p>
   <img src="docs/screenshots/7_import_review.png" width="230" alt="Statement check and review">
   <img src="docs/screenshots/8_import_done.png" width="230" alt="Cash flow vs statement after import">
   <img src="docs/screenshots/10_cash_flow_statement.png" width="230" alt="Bank statement and balance in cash flow">
@@ -50,6 +55,17 @@ Available in **English** and **ខ្មែរ (Khmer)**.
   - **Regular income & bills**, found automatically: anything that comes back about once a month, in consecutive months, on a similar day and for a similar amount. Each shows its next expected date; tap one to log it.
   - How much of your income goes on regular bills, your main income sources, and how many recent months you spent more than came in
   - Charts: cash in vs cash out (bars going up and down from zero), running net through the period, and the last 6 months
+- **Share cards** (the share button on Analytics → Spending), Strava-style: swipe between five designs for the week, month or year you're looking at, each with its own animation:
+  - **Classic**, **Ocean** (donut of categories), **Night**, **Receipt**, and a see-through **Sticker** to put on top of a photo or story
+  - Share as an **image (PNG)** or an **animated GIF** (the card's animation, looping), or **Save to gallery** (Android 10+)
+  - **Show amounts** off hides every amount and keeps the percentages and chart, for sharing in public
+  - In English or Khmer, like the app. The preview, the PNG and every GIF frame are drawn by the same code, so what you see is what you share.
+
+  <p>
+    <img src="docs/share/classic.gif" width="200" alt="Classic card, animated GIF">
+    <img src="docs/share/ocean.png" width="200" alt="Ocean card">
+    <img src="docs/share/receipt.png" width="200" alt="Receipt card">
+  </p>
 - **History**: browse by month, filter by All / Spending / Income and by category, search notes across **all months**, swipe left to delete (with Undo), tap to edit.
 - **Import bank statements** (CSV, Excel .xlsx or PDF) from History, Settings or the empty Home screen:
   - Columns are detected automatically (Date, Description, Amount or Money in/out, DR/CR). The date format is detected too, including telling 03/11 = 3 Nov apart from 11 Mar.
@@ -90,6 +106,7 @@ for the App Bundle, store graphics in [`docs/play-store/`](docs/play-store/), an
 | Charts | Hand-written with Compose `Canvas` (no chart library): donut, column, smoothed line |
 | Storage | Room (expenses, learned merchant categories), DataStore Preferences (settings); exported schemas in `app/schemas` |
 | Exchange rates | `HttpURLConnection` + `org.json` (no SDK, no key): open.er-api.com, falling back to cdn.jsdelivr.net/npm/@fawazahmed0/currency-api |
+| Share cards | `android.graphics` drawing (one renderer for preview, PNG and GIF frames); own animated-GIF encoder (median-cut palette, LZW); `FileProvider` + the share sheet, MediaStore for the gallery |
 | Statement import | Own CSV and .xlsx readers; [PdfBox-Android](https://github.com/TomRoush/PdfBox-Android) for PDF text |
 | Architecture | MVVM: `ViewModel` + `StateFlow`, a single-activity Navigation Compose app, a small manual DI container |
 | Min / target SDK | 26 (Android 8.0) / 36 |
@@ -103,8 +120,9 @@ app/src/main/java/com/expensetracker/
 │   ├── charts/      DonutChart, BarChart, LineChart, CashFlowChart (diverging in/out)
 │   ├── components/  cards, rows, category colors and icons
 │   ├── home/ history/ analytics/ edit/ settings/ importer/   one screen + ViewModel each
+│   ├── share/       share cards: styles (ShareCard.kt), the share screen, PNG/GIF export
 │   └── theme/       colors, typography, shapes
-└── util/        money/date formatting, amount input sanitizing
+└── util/        money/date formatting, amount input sanitizing, GIF encoder
 ```
 
 ## Tests
@@ -127,6 +145,9 @@ app/src/main/java/com/expensetracker/
 - `SmoothFlowsTest`: first-run setup, existing users skipping it, quick fill, Save → Undo, category from the note, duplicate, logging a recurring item, search across months
 - `ImporterIntegrationTest`: real generated PDF (plain and password-protected) and .xlsx files, plus database upgrades from v1, v2, v3 and v4
 - `ImportFlowTest`: picks a CSV statement, checks it adds up (and that ⇅ breaks and restores the check), imports it, confirms the cash flow matches the statement, then re-imports to check for duplicates
+- `GifEncoderTest`: GIFs read back by the JDK's own decoder: exact flat colours, frame delays, endless loop, transparency, and a big noisy image that refills the LZW table
+- `ShareCardsTest`: every card style at full size (opaque cards, see-through sticker), the animation from start to finish, hidden amounts, Khmer cards, the PNG and the animated GIF files (writes the samples in `docs/share/`)
+- `ShareFlowTest`: Analytics → Share → GIF hands an animated GIF to the share sheet; a sticker is shared as a transparent PNG (GIF is off for it); an empty period has nothing to share
 - `Light/Dark/KhmerScreenshotTest`: drives the real app with sample data and captures every screen, in English and in Khmer (Robolectric + Roborazzi, no emulator needed)
 - `TranslationCatalogTest`: every English string has a Khmer translation with the same placeholders, and Khmer plurals use the one form Android asks for
 - `KhmerLocaleTest`: Khmer resources, plurals and month names are used when the phone (or app) is set to Khmer

@@ -25,9 +25,11 @@ import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
@@ -61,6 +63,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.expensetracker.R
 import com.expensetracker.data.AppCurrency
 import com.expensetracker.domain.CategoryTotal
+import com.expensetracker.domain.Period
 import com.expensetracker.domain.PeriodSummary
 import com.expensetracker.domain.PeriodType
 import com.expensetracker.ui.AppViewModelProvider
@@ -99,6 +102,7 @@ fun AnalyticsScreen(
     onLogRecurring: (Prefill) -> Unit,
     onAddIncome: () -> Unit,
     onImport: () -> Unit,
+    onShare: (PeriodType, Int) -> Unit = { _, _ -> },
     viewModel: AnalyticsViewModel = viewModel(factory = AppViewModelProvider.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -110,6 +114,14 @@ fun AnalyticsScreen(
             Column {
                 TopAppBar(
                     title = { Text(stringResource(R.string.analytics_title)) },
+                    actions = {
+                        // Share cards show spending, so the action belongs to the Spending tab.
+                        if (state.tab == AnalyticsTab.SPENDING) {
+                            IconButton(onClick = { onShare(state.type, state.offset) }, modifier = Modifier.testTag("share_period")) {
+                                Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.share_action))
+                            }
+                        }
+                    },
                     scrollBehavior = scrollBehavior,
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.surface,
@@ -254,8 +266,11 @@ internal fun seriesLabeler(type: PeriodType, start: LocalDate): (Int) -> String 
 
 /** "Nov 3 – 9", "Oct 27 – Nov 2", "November 2026" or "2026", in the app's language. */
 @Composable
-internal fun AnalyticsUiState.periodLabelText(): String {
-    val period = summary?.period ?: return ""
+internal fun AnalyticsUiState.periodLabelText(): String = summary?.period?.let { periodLabelText(type, it, today) }.orEmpty()
+
+/** The same title for any period, e.g. on share cards. */
+@Composable
+internal fun periodLabelText(type: PeriodType, period: Period, today: LocalDate): String {
     val sameMonth = period.start.month == period.end.month
     val startFormat = dateFormatter(if (sameMonth) R.string.pattern_week_start_same_month else R.string.pattern_short_day)
     val endFormat = dateFormatter(if (sameMonth) R.string.pattern_week_end_same_month else R.string.pattern_short_day)
@@ -271,7 +286,10 @@ internal fun AnalyticsUiState.periodLabelText(): String {
 
 /** "previous week" etc., for "vs previous week" style comparisons. */
 @Composable
-internal fun AnalyticsUiState.comparedToText(): String = stringResource(
+internal fun AnalyticsUiState.comparedToText(): String = comparedToText(type)
+
+@Composable
+internal fun comparedToText(type: PeriodType): String = stringResource(
     when (type) {
         PeriodType.WEEK -> R.string.compared_previous_week
         PeriodType.MONTH -> R.string.compared_previous_month

@@ -26,6 +26,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Hands share cards (PNG/GIF in the cache) to the app the user shares with. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <!-- Remembers the in-app language choice on Android 12 and older (Android 13+ does it natively). -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

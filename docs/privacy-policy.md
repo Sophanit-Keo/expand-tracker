@@ -1,6 +1,6 @@
 # Privacy Policy — Expense Tracker
 
-_Last updated: 27 November 2026_
+_Last updated: 9 December 2026_
 
 Expense Tracker ("the app") is a personal budgeting app. This policy explains what happens to your information when you use it.
 
@@ -28,7 +28,7 @@ The request contains only your main currency's code, for example "USD". No entri
 
 ## Sharing
 
-The app doesn't sell, share or transfer your data to anyone. Data only leaves the app when **you** choose to export it ("Export as CSV"), and it goes to the app you pick in Android's share menu.
+The app doesn't sell, share or transfer your data to anyone. Data only leaves the app when **you** choose to export it ("Export as CSV") or to share a card of your spending, and it goes to the app you pick in Android's share menu. A card you save to your gallery is stored on your phone, in Pictures/Expense Tracker.
 
 ## Backups
 

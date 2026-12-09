@@ -13,6 +13,7 @@ import com.expensetracker.ui.home.HomeViewModel
 import com.expensetracker.ui.importer.ImportViewModel
 import com.expensetracker.ui.settings.ExchangeRatesViewModel
 import com.expensetracker.ui.settings.SettingsViewModel
+import com.expensetracker.ui.share.ShareViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
@@ -24,6 +25,7 @@ object AppViewModelProvider {
         initializer { ImportViewModel(container.statementImporter, container.expenseRepository, container.settingsRepository) }
         initializer { AppStateViewModel(container.expenseRepository, container.settingsRepository, container.ratesUpdater) }
         initializer { ExchangeRatesViewModel(container.expenseRepository, container.settingsRepository, container.ratesUpdater) }
+        initializer { ShareViewModel(createSavedStateHandle(), container.expenseRepository, container.settingsRepository) }
     }
 }
 
